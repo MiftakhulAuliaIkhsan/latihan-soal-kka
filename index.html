@@ -1,0 +1,1480 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal ASAS Gasal - Koding & Kecerdasan Artifisial | SMK Negeri Tengaran</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Edukatif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover:not(.disabled) {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navbar / Header Identitas Ujian -->
+    <header class="bg-gradient-to-r from-primary-900 via-primary-800 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Identitas Sekolah & Mapel -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/20 shrink-0">
+                        <i class="fa-solid fa-laptop-code text-2xl text-blue-300"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="bg-blue-500/30 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-blue-400/30">
+                                SMK Negeri Tengaran · TA 2026/2027
+                            </span>
+                            <span class="bg-emerald-500/30 text-emerald-100 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-400/30">
+                                Kelas X / Fase E
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-snug">
+                            Latihan Soal ASAS Gasal - Koding dan Kecerdasan Artifisial
+                        </h1>
+                        <p class="text-xs text-blue-200 mt-0.5 hidden sm:block">
+                            Semua Konsentrasi Keahlian · CBT Simulasi Mandiri
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Widget Timer & Skor Ringkas -->
+                <div class="flex items-center justify-between sm:justify-end gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
+                    <!-- Timer -->
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-300">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-blue-200 font-medium">Sisa Waktu</div>
+                            <div id="timer-display" class="font-mono font-bold text-base sm:text-lg text-white leading-none">90:00</div>
+                        </div>
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" title="Jeda / Lanjutkan Waktu" class="ml-1 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition">
+                            <i id="timer-icon" class="fa-solid fa-pause"></i>
+                        </button>
+                    </div>
+
+                    <div class="h-8 w-px bg-white/20"></div>
+
+                    <!-- Skor Live -->
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-300">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-blue-200 font-medium">Nilai PG</div>
+                            <div id="header-score" class="font-bold text-base sm:text-lg text-emerald-300 leading-none">0 / 100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kontrol Navigasi Tab & Filter Materi -->
+    <div class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                
+                <!-- Tab Switcher: Pilihan Ganda vs Uraian -->
+                <div class="flex p-1 bg-slate-100 rounded-xl w-full lg:w-auto">
+                    <button id="tab-pg" onclick="switchTab('pg')" class="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-primary-700 shadow-sm">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Bagian A: Pilihan Ganda</span>
+                        <span id="badge-pg-count" class="bg-primary-100 text-primary-700 text-xs px-2 py-0.5 rounded-full font-bold">25</span>
+                    </button>
+                    <button id="tab-uraian" onclick="switchTab('uraian')" class="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Bagian B: Soal Uraian</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded-full font-bold">5</span>
+                    </button>
+                </div>
+
+                <!-- Filter Lingkup Materi -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">
+                        <i class="fa-solid fa-filter mr-1"></i>Materi:
+                    </span>
+                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-primary-600 text-white shadow-sm">
+                        Semua Materi
+                    </button>
+                    <button onclick="setFilter('Pemecahan Masalah Kompleks')" data-filter="Pemecahan Masalah Kompleks" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Pemecahan Masalah Kompleks
+                    </button>
+                    <button onclick="setFilter('Algoritma dan Efisiensi')" data-filter="Algoritma dan Efisiensi" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Algoritma & Efisiensi
+                    </button>
+                    <button onclick="setFilter('Diseminasi Konten Digital')" data-filter="Diseminasi Konten Digital" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Diseminasi Konten Digital
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- SECTION A: PILIHAN GANDA -->
+        <div id="section-pg" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Kiri / Utama: Kartu Soal Aktif -->
+            <div class="lg:col-span-8 space-y-5">
+                
+                <!-- Progress Bar -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+                        <span>Progres Pengerjaan Pilihan Ganda</span>
+                        <span id="pg-progress-text">0 dari 25 soal terjawab (0%)</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="pg-progress-bar" class="bg-primary-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Container Soal Aktif -->
+                <div id="pg-question-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <!-- Konten Soal di-render via JS -->
+                </div>
+
+                <!-- Navigasi Bawah Soal (Sebelumnya, Periksa Jawaban, Selanjutnya) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <button id="btn-prev-pg" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button id="btn-check-single" onclick="checkSingleQuestion()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-check"></i>
+                            <span>Periksa Jawaban Ini</span>
+                        </button>
+                    </div>
+
+                    <button id="btn-next-pg" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                        <span>Selanjutnya</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Banner Hasil Evaluasi Keseluruhan (Muncul saat dikumpulkan) -->
+                <div id="pg-result-banner" class="hidden bg-gradient-to-br from-slate-900 to-primary-900 text-white rounded-2xl p-6 shadow-lg border border-primary-700">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2 text-center sm:text-left">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-400/30">
+                                Hasil Evaluasi Pilihan Ganda
+                            </span>
+                            <h2 class="text-2xl font-bold">Latihan Selesai Dievaluasi!</h2>
+                            <p id="result-feedback-text" class="text-sm text-blue-200 max-w-xl">
+                                Silakan tinjau kembali pembahasan pada setiap nomor soal untuk memperdalam pemahaman Anda sesuai kisi-kisi ASAS.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/15 shrink-0">
+                            <div class="text-center">
+                                <div class="text-xs text-blue-200 font-medium">Skor Akhir</div>
+                                <div id="final-score-big" class="text-4xl font-extrabold text-emerald-300">0</div>
+                            </div>
+                            <div class="h-10 w-px bg-white/20"></div>
+                            <div class="text-xs space-y-1">
+                                <div class="text-emerald-300 font-semibold"><i class="fa-solid fa-check mr-1"></i>Benar: <span id="stat-correct">0</span></div>
+                                <div class="text-rose-300 font-semibold"><i class="fa-solid fa-xmark mr-1"></i>Salah: <span id="stat-wrong">0</span></div>
+                                <div class="text-slate-300"><i class="fa-regular fa-circle mr-1"></i>Kosong: <span id="stat-empty">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Peta Navigasi Nomor Soal & Aksi Kumpulkan -->
+            <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-grip text-primary-600"></i>
+                            <span>Navigasi Nomor Soal</span>
+                        </h3>
+                        <span id="filter-indicator-badge" class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">
+                            Semua (25)
+                        </span>
+                    </div>
+
+                    <!-- Grid Nomor Soal -->
+                    <div id="question-nav-grid" class="grid grid-cols-5 gap-2 mb-4">
+                        <!-- Tombol nomor di-render via JS -->
+                    </div>
+
+                    <!-- Legenda Warna -->
+                    <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500 pt-3 border-t border-slate-100">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-primary-600 inline-block"></span>
+                            <span>Sedang dibuka</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-blue-100 border border-blue-400 inline-block"></span>
+                            <span>Sudah dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+                            <span>Jawaban Benar</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+                            <span>Jawaban Salah</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Kumpulkan Semua / Reset -->
+                    <div class="mt-5 pt-4 border-t border-slate-200 space-y-2.5">
+                        <button id="btn-submit-all" onclick="submitAllPG()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kumpulkan & Nilai Semua</span>
+                        </button>
+                        <button onclick="confirmResetExam()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Ulangi Latihan dari Awal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Info Kisi-kisi -->
+                <div class="bg-blue-50/80 p-4 rounded-2xl border border-blue-100 text-xs text-blue-900 space-y-1.5">
+                    <div class="font-bold flex items-center gap-1.5 text-primary-800">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Petunjuk Pengerjaan</span>
+                    </div>
+                    <p class="leading-relaxed text-blue-800/90">
+                        Soal mencakup level kognitif <strong>L1 (Pemahaman)</strong>, <strong>L2 (Penerapan)</strong>, dan <strong>L3 (Penalaran/HOTS)</strong> sesuai kisi-kisi resmi SMK Negeri Tengaran. Anda dapat memeriksa jawaban per nomor atau mengumpulkan sekaligus.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION B: SOAL URAIAN -->
+        <div id="section-uraian" class="hidden space-y-6 max-w-4xl mx-auto">
+            
+            <!-- Header Panduan Uraian -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-2.5 py-1 rounded-md">
+                        Bagian B · 5 Soal Uraian (L2 & L3)
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800 mt-2">
+                        Latihan Soal Uraian & Studi Kasus Analitis
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Tuliskan jawaban analisis Anda pada kolom yang disediakan, lalu klik tombol <strong>"Lihat Kunci Jawaban & Rubrik Pembahasan"</strong> untuk mengevaluasi jawaban Anda secara mandiri.
+                    </p>
+                </div>
+                <button onclick="toggleAllUraianRubrics()" id="btn-toggle-all-rubric" class="shrink-0 px-4 py-2.5 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-700 font-semibold text-xs border border-primary-200 transition flex items-center gap-2 self-start sm:self-center">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Buka Semua Kunci Jawaban</span>
+                </button>
+            </div>
+
+            <!-- Container Daftar Soal Uraian -->
+            <div id="uraian-list-container" class="space-y-6">
+                <!-- Soal Uraian 1 - 5 di-render via JS -->
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div>
+                &copy; 2026 <strong>SMK Negeri Tengaran</strong> · Mata Pelajaran Koding dan Kecerdasan Artifisial (Fase E).
+            </div>
+            <div>
+                Disusun berdasarkan Kisi-Kisi ASAS Gasal TA 2026/2027 (Penyusun: Nanin Binafsihi, S.Pd. Kom).
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Konfirmasi Kustom (Pengganti alert/confirm bawaan browser) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon-bg" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                    <i id="modal-icon" class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-slate-800">Konfirmasi</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">
+                Apakah Anda yakin?
+            </p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Batal
+                </button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm transition">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Aplikasi CBT -->
+    <script>
+        // ============================================================================
+        // BANK SOAL PILIHAN GANDA (25 SOAL LENGKAP SESUAI INDIKATOR KISI-KISI L1, L2, L3)
+        // ============================================================================
+        const pgQuestions = [
+            {
+                id: 1,
+                kisiNo: 1,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L1",
+                question: "Ketika dihadapkan pada suatu permasalahan yang rumit di lingkungan sekolah atau industri, langkah paling awal yang harus dilakukan dalam kerangka enam langkah pemecahan masalah kompleks adalah...",
+                options: [
+                    "Mengembangkan berbagai solusi alternatif secara kreatif",
+                    "Identifikasi masalah secara jelas dan objektif",
+                    "Mengevaluasi serta memilih solusi yang paling efisien",
+                    "Melakukan implementasi solusi secara langsung di lapangan",
+                    "Melakukan refleksi dan perbaikan berkelanjutan"
+                ],
+                answer: 1,
+                explanation: "Dalam kerangka enam langkah pemecahan masalah kompleks (1. Identifikasi masalah, 2. Analisis dan pemilahan, 3. Solusi alternatif, 4. Evaluasi dan pemilihan solusi, 5. Implementasi, 6. Refleksi dan perbaikan), langkah paling awal adalah <strong>Identifikasi masalah</strong> agar kita memahami apa yang sebenarnya terjadi sebelum melangkah lebih jauh."
+            },
+            {
+                id: 2,
+                kisiNo: 3,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L1",
+                question: "Pada tahap identifikasi masalah, seorang siswa sering kali keliru membedakan antara 'gejala' dan 'akar masalah'. Manakah pernyataan yang paling tepat menggambarkan perbedaan keduanya?",
+                options: [
+                    "Gejala adalah penyebab utama masalah, sedangkan akar masalah adalah dampaknya",
+                    "Gejala merupakan tanda-tanda permukaan yang tampak/dirasakan, sedangkan akar masalah adalah sumber penyebab mendasar yang memicu gejala tersebut",
+                    "Gejala hanya terjadi pada sistem komputer, sedangkan akar masalah terjadi pada manusia",
+                    "Gejala tidak perlu diperhatikan, sedangkan akar masalah harus diabaikan",
+                    "Gejala selalu membutuhkan biaya mahal untuk diatasi, sedangkan akar masalah gratis"
+                ],
+                answer: 1,
+                explanation: "<strong>Gejala (symptom)</strong> adalah tanda atau indikasi luar yang terlihat (misal: aplikasi lambat atau siswa sering terlambat), sedangkan <strong>akar masalah (root cause)</strong> adalah faktor penyebab utama di balik munculnya gejala tersebut (misal: kueri database tidak terindeks atau jadwal transportasi tidak sinkron)."
+            },
+            {
+                id: 3,
+                kisiNo: 6,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L1",
+                question: "Pada tahap penyusunan solusi alternatif, metode <em>brainstorming</em> (curah pendapat) sangat dianjurkan untuk dilakukan. Alasan utama penggunaan metode <em>brainstorming</em> pada tahap ini adalah...",
+                options: [
+                    "Untuk langsung menghakimi dan menggugurkan ide yang dianggap tidak masuk akal",
+                    "Untuk membatasi solusi hanya pada satu cara yang sudah biasa dilakukan",
+                    "Untuk menggali sebanyak mungkin gagasan kreatif dan beragam sudut pandang tanpa kritik dini sebelum dilakukan seleksi",
+                    "Untuk mempercepat proses pengkodean program tanpa perencanaan",
+                    "Untuk menentukan pembagian tugas piket harian di kelas"
+                ],
+                answer: 2,
+                explanation: "<em>Brainstorming</em> bertujuan mengumpulkan kuantitas dan keberagaman ide kreatif secara bebas tanpa kritik di awal, sehingga tim memiliki banyak opsi solusi inovatif sebelum masuk ke tahap evaluasi."
+            },
+            {
+                id: 4,
+                kisiNo: 7,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L1",
+                question: "Dalam enam langkah pemecahan masalah kompleks, <strong>Matriks Eisenhower</strong> (yang membagi persoalan ke dalam kuadran Penting–Mendesak) digunakan pada tahap...",
+                options: [
+                    "Identifikasi masalah",
+                    "Analisis dan pemilahan masalah",
+                    "Penyusunan solusi alternatif",
+                    "Implementasi solusi",
+                    "Refleksi dan perbaikan"
+                ],
+                answer: 1,
+                explanation: "<strong>Matriks Eisenhower</strong> digunakan pada tahap <strong>Analisis dan pemilahan masalah</strong> untuk mengelompokkan dan memprioritaskan sub-masalah berdasarkan tingkat urgensi (mendesak/tidak mendesak) dan dampaknya (penting/tidak penting)."
+            },
+            {
+                id: 5,
+                kisiNo: 10,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L1",
+                question: "Mengapa tahap <strong>refleksi dan perbaikan</strong> menjadi bagian yang sangat penting meskipun solusi sudah berhasil diimplementasikan?",
+                options: [
+                    "Agar proyek terlihat lebih lama dikerjakan",
+                    "Untuk menilai efektivitas solusi terhadap target, mengidentifikasi kekurangan yang tersisa, serta memastikan perbaikan berkelanjutan",
+                    "Untuk menghapus seluruh dokumentasi kerja yang telah dibuat",
+                    "Agar masalah lama dapat dimunculkan kembali",
+                    "Untuk menghindari tanggung jawab jika terjadi kegagalan sistem"
+                ],
+                answer: 1,
+                explanation: "Tahap <strong>refleksi dan perbaikan</strong> memastikan solusi yang diterapkan benar-benar menyelesaikan akar masalah secara efektif, sekaligus menjadi bahan pembelajaran untuk menyempurnakan sistem di masa mendatang."
+            },
+            {
+                id: 6,
+                kisiNo: 13,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L1",
+                question: "Sebelum membandingkan berbagai alternatif solusi pada tahap evaluasi, mengapa kita perlu menetapkan <strong>kriteria penilaian</strong> (seperti biaya, waktu, efektivitas, dan kemudahan penerapan) terlebih dahulu?",
+                options: [
+                    "Supaya pemilihan solusi dapat dilakukan berdasarkan selera pribadi ketua kelompok",
+                    "Agar proses penilaian berjalan objektif, terukur, adil, dan selaras dengan tujuan penyelesaian masalah",
+                    "Untuk mempersulit anggota tim dalam mengajukan pendapat",
+                    "Agar semua alternatif solusi ditolak secara bersamaan",
+                    "Karena kriteria merupakan syarat wajib dalam bahasa pemrograman Python"
+                ],
+                answer: 1,
+                explanation: "Penetapan kriteria sebelum membandingkan alternatif mencegah bias subjektif dan memastikan solusi yang terpilih benar-benar optimal sesuai batasan sumber daya dan tujuan."
+            },
+            {
+                id: 7,
+                kisiNo: 15,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L3",
+                question: "Sebuah tim pengembang aplikasi sekolah telah menerapkan sistem absensi digital baru, tetapi mereka tidak melakukan pemantauan (<em>monitoring</em>) pasca-implementasi dengan baik. Konsekuensi paling logis yang akan terjadi adalah...",
+                options: [
+                    "Sistem otomatis memperbaiki dirinya sendiri tanpa campur tangan manusia",
+                    "Bug teknis, kendala pengguna, atau penyimpangan dari tujuan awal tidak terdeteksi sejak dini sehingga masalah dapat membesar dan menurunkan kepercayaan pengguna",
+                    "Biaya operasional server langsung turun menjadi nol rupiah",
+                    "Seluruh siswa langsung mahir menggunakan aplikasi tanpa pelatihan",
+                    "Tahap identifikasi masalah tidak lagi diperlukan selamanya"
+                ],
+                answer: 1,
+                explanation: "Tanpa pemantauan yang baik pada tahap implementasi, kesalahan teknis maupun kendala adaptasi pengguna tidak akan segera diketahui, sehingga solusi berisiko gagal mencapai sasaran atau menimbulkan masalah baru."
+            },
+            {
+                id: 8,
+                kisiNo: 16,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L2",
+                question: "<strong>Studi Kasus:</strong> OSIS SMK Negeri Tengaran menemukan masalah antrean panjang di kantin sekolah setiap jam istirahat pertama (tahap identifikasi masalah selesai). Langkah lanjutan yang paling tepat dilakukan oleh pengurus OSIS adalah...",
+                options: [
+                    "Langsung membeli 10 mesin kasir baru tanpa mengecek penyebab antrean",
+                    "Melakukan analisis dan pemilahan masalah (mencari tahu apakah antrean disebabkan proses pembayaran lambat, tata letak meja sempit, atau waktu penyajian makanan)",
+                    "Menutup kantin sekolah selama satu semester penuh",
+                    "Membuat poster ucapan terima kasih kepada penjaga kantin",
+                    "Melakukan refleksi akhir tahun sebelum ada tindakan apa pun"
+                ],
+                answer: 1,
+                explanation: "Setelah tahap pertama (identifikasi masalah: antrean panjang di kantin), langkah kedua adalah <strong>analisis dan pemilahan masalah</strong> untuk mengurai faktor-faktor penyebab antrean tersebut."
+            },
+            {
+                id: 9,
+                kisiNo: 17,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L2",
+                question: "<strong>Studi Kasus:</strong> Panitia lomba sekolah menetapkan kriteria solusi publikasi acara: <em>(1) Biaya maksimal Rp100.000, (2) Menjangkau seluruh siswa dalam 2 hari</em>. Tersedia dua alternatif:<br>• <strong>Solusi A:</strong> Cetak 500 brosur berwarna (biaya Rp450.000, waktu cetak 4 hari).<br>• <strong>Solusi B:</strong> Desain poster digital & sebar via grup WhatsApp kelas serta Instagram OSIS (biaya Rp0, waktu 1 hari).<br>Berdasarkan kriteria yang ditetapkan, keputusan yang tepat adalah...",
+                options: [
+                    "Memilih Solusi A karena brosur fisik terlihat lebih mewah",
+                    "Memilih Solusi B karena memenuhi kriteria batas biaya (≤ Rp100.000) dan target waktu (≤ 2 hari)",
+                    "Menolak kedua solusi dan membatalkan lomba",
+                    "Menggabungkan Solusi A dan B agar anggarannya membengkak",
+                    "Memilih Solusi A karena membutuhkan waktu pengerjaan lebih lama"
+                ],
+                answer: 1,
+                explanation: "Pada tahap evaluasi dan pemilihan solusi, <strong>Solusi B</strong> memenuhi seluruh kriteria yang ditetapkan (biaya Rp0 ≤ Rp100.000 dan waktu 1 hari ≤ 2 hari), sedangkan Solusi A melanggar kedua kriteria tersebut."
+            },
+            {
+                id: 10,
+                kisiNo: 19,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L3",
+                question: "Hasil survei evaluasi terhadap program 'Kamis Literasi Digital' menunjukkan bahwa 85% siswa menyukai materinya, tetapi 70% siswa mengeluhkan durasi pemaparan yang terlalu panjang sehingga membosankan. Langkah perbaikan paling tepat berdasarkan hasil refleksi tersebut adalah...",
+                options: [
+                    "Menghentikan program Kamis Literasi Digital secara permanen",
+                    "Mengganti seluruh materi yang sudah disukai siswa dengan materi lain",
+                    "Mempertahankan kualitas materi namun memadatkan durasi pemaparan dan menambahkan sesi kuis interaktif agar lebih menarik",
+                    "Menambah durasi pemaparan menjadi dua kali lipat lebih lama",
+                    "Mengabaikan hasil survei karena mayoritas siswa menyukai materinya"
+                ],
+                answer: 2,
+                explanation: "Refleksi berbasis data survei menunjukkan konten sudah tepat (85% suka), namun penyampaiannya terlalu lama (70% bosan). Perbaikan yang logis adalah memadatkan durasi dan meningkatkan interaktivitas."
+            },
+            {
+                id: 11,
+                kisiNo: 20,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L2",
+                question: "<strong>Studi Kasus:</strong> Andi merakit sebuah PC untuk keperluan desain grafis. Setelah selesai dirakit dan dinyalakan, monitor tidak menampilkan gambar (<em>no display</em>) dan terdengar bunyi <em>beep</em> panjang berulang. Andi mengecek manual <em>motherboard</em>, membersihkan pin RAM, memasangnya kembali dengan kencang, lalu menguji ulang hingga PC menyala normal. Tindakan Andi membersihkan dan memasang ulang RAM termasuk dalam tahap...",
+                options: [
+                    "Identifikasi masalah",
+                    "Brainstorming solusi alternatif",
+                    "Implementasi solusi",
+                    "Refleksi dan dokumentasi",
+                    "Pemilahan Matriks Eisenhower"
+                ],
+                answer: 2,
+                explanation: "Tindakan nyata mengeksekusi solusi yang telah dipilih (membersihkan dan memasang kembali keping RAM pada slotnya) merupakan tahapan <strong>Implementasi solusi</strong>."
+            },
+            {
+                id: 12,
+                kisiNo: 2,
+                topic: "Algoritma dan Efisiensi",
+                level: "L1",
+                question: "Dalam ilmu komputer dan pemrograman, pengertian <strong>algoritma</strong> yang paling tepat adalah...",
+                options: [
+                    "Perangkat keras komputer yang berfungsi memproses data grafis",
+                    "Urutan langkah-langkah logis, sistematis, dan terbatas yang disusun untuk menyelesaikan suatu permasalahan",
+                    "Kumpulan kabel jaringan yang menghubungkan server dengan klien",
+                    "Aplikasi pengolah angka untuk membuat laporan keuangan",
+                    "Kesalahan sintaks yang terjadi saat menjalankan kode program"
+                ],
+                answer: 1,
+                explanation: "<strong>Algoritma</strong> adalah urutan langkah-langkah logis dan sistematis yang disusun secara terstruktur untuk menyelesaikan suatu masalah atau mencapai tujuan tertentu."
+            },
+            {
+                id: 13,
+                kisiNo: 4,
+                topic: "Algoritma dan Efisiensi",
+                level: "L1",
+                question: "Apa yang dimaksud dengan <strong>efisiensi waktu (<em>time complexity</em>)</strong> dalam analisis sebuah algoritma?",
+                options: [
+                    "Besarnya kapasitas RAM yang digunakan selama program berjalan",
+                    "Lama waktu yang dibutuhkan programmer untuk mengetik baris kode",
+                    "Ukuran seberapa cepat waktu eksekusi suatu algoritma meningkat seiring bertambahnya ukuran data masukan (<em>input</em>)",
+                    "Waktu yang diperlukan untuk mengunduh aplikasi dari internet",
+                    "Jumlah komentar yang ditulis di dalam kode sumber"
+                ],
+                answer: 2,
+                explanation: "<strong>Efisiensi waktu (<em>time complexity</em>)</strong> mengukur laju pertumbuhan waktu atau jumlah operasi dasar yang dilakukan algoritma seiring bertambahnya ukuran data masukan ($n$)."
+            },
+            {
+                id: 14,
+                kisiNo: 5,
+                topic: "Algoritma dan Efisiensi",
+                level: "L1",
+                question: "Diagram visual yang menggunakan simbol-simbol standar (seperti oval untuk mulai/selesai, jajaran genjang untuk input/output, dan belah ketupat untuk percabangan) guna menggambarkan alur jalannya suatu algoritma disebut...",
+                options: [
+                    "Mind Map",
+                    "Flowchart (Diagram Alir)",
+                    "Entity Relationship Diagram (ERD)",
+                    "Wireframe UI/UX",
+                    "Gantt Chart"
+                ],
+                answer: 1,
+                explanation: "<strong>Flowchart (Diagram Alir)</strong> adalah representasi grafis dari langkah-langkah dan urutan prosedur suatu program atau algoritma menggunakan simbol-simbol standar."
+            },
+            {
+                id: 15,
+                kisiNo: 8,
+                topic: "Algoritma dan Efisiensi",
+                level: "L1",
+                question: "Selain waktu eksekusi, programmer juga harus memperhatikan <strong>efisiensi ruang (<em>space complexity</em>)</strong>, yang berarti...",
+                options: [
+                    "Luas ruangan laboratorium komputer yang digunakan untuk praktikum",
+                    "Besarnya alokasi memori (RAM/penyimpanan) yang dibutuhkan oleh algoritma selama proses eksekusi berlangsung",
+                    "Jarak antara monitor dengan mata pengguna komputer",
+                    "Jumlah baris kosong antar fungsi dalam file kode program",
+                    "Kapasitas baterai laptop saat menjalankan aplikasi"
+                ],
+                answer: 1,
+                explanation: "<strong>Efisiensi ruang (<em>space complexity</em>)</strong> adalah ukuran seberapa banyak memori komputer (variabel, struktur data, tumpukan rekursi) yang dibutuhkan algoritma untuk menyelesaikan tugasnya."
+            },
+            {
+                id: 16,
+                kisiNo: 9,
+                topic: "Algoritma dan Efisiensi",
+                level: "L1",
+                question: "Manakah di bawah ini yang merupakan contoh penerapan konsep <strong>algoritma</strong> dalam aktivitas kehidupan sehari-hari?",
+                options: [
+                    "Membeli bahan makanan secara acak tanpa daftar belanja",
+                    "Mengikuti langkah-langkah resep memasak nasi goreng secara berurutan dari menyiapkan bumbu hingga penyajian",
+                    "Menyimpan semua buku pelajaran di satu tumpukan tanpa pengelompokan",
+                    "Menonton video hiburan secara acak di waktu luang",
+                    "Menggambar bebas di atas kanvas tanpa sketsa"
+                ],
+                answer: 1,
+                explanation: "Resep masakan memiliki input (bahan-bahan), langkah-langkah logis yang berurutan (proses), dan output (masakan matang), sehingga sangat mencerminkan konsep algoritma."
+            },
+            {
+                id: 17,
+                kisiNo: 12,
+                topic: "Algoritma dan Efisiensi",
+                level: "L3",
+                question: "Perhatikan urutan langkah algoritma mesin ATM berikut:<br>1. Masukkan kartu ATM<br>2. Pilih menu tarik tunai & nominal<br>3. Masukkan PIN dengan benar<br>4. Ambil uang tunai & kartu<br><br>Jika langkah ke-2 dan ke-3 tertukar urutannya tanpa validasi keamanan di awal, akibat fatal yang dapat terjadi adalah...",
+                options: [
+                    "Mesin ATM akan mencetak struk dengan ukuran huruf lebih besar",
+                    "Siapa pun yang menemukan kartu ATM dapat mengakses menu transaksi dan mengetahui saldo tanpa otentikasi PIN terlebih dahulu",
+                    "Uang yang keluar dari mesin menjadi dua kali lipat",
+                    "Kartu ATM otomatis berubah menjadi kartu kredit",
+                    "Tidak ada dampak apa pun terhadap keamanan sistem"
+                ],
+                answer: 1,
+                explanation: "Dalam algoritma, <strong>urutan langkah (sekuensial)</strong> sangat menentukan kebenaran dan keamanan logika. Otentikasi PIN harus dilakukan sebelum akses menu transaksi untuk mencegah akses tidak sah."
+            },
+            {
+                id: 18,
+                kisiNo: 14,
+                topic: "Algoritma dan Efisiensi",
+                level: "L3",
+                question: "Untuk mencari satu data siswa dari 1.000.000 data NISN yang sudah terurut, <strong>Algoritma A</strong> (<em>Linear Search</em>) memiliki kompleksitas waktu $O(n)$, sedangkan <strong>Algoritma B</strong> (<em>Binary Search</em>) memiliki kompleksitas waktu $O(\\log n)$. Kesimpulan yang paling tepat untuk pemrosesan data berskala besar adalah...",
+                options: [
+                    "Algoritma A jauh lebih cepat karena memeriksa data satu per satu dari awal hingga akhir",
+                    "Algoritma B jauh lebih efisien karena membagi ruang pencarian menjadi dua bagian di setiap langkah sehingga jumlah operasi sangat sedikit",
+                    "Kedua algoritma membutuhkan waktu yang persis sama untuk 1.000.000 data",
+                    "Algoritma A hanya bisa digunakan jika data sudah diurutkan",
+                    "Algoritma B membutuhkan memori 1.000.000 kali lebih besar daripada Algoritma A"
+                ],
+                answer: 1,
+                explanation: "Pada data $n = 1.000.000$, $O(n)$ memerlukan hingga 1.000.000 langkah, sedangkan $O(\\log_2 n)$ hanya memerlukan sekitar 20 langkah! Oleh karena itu, algoritma $O(\\log n)$ jauh lebih efisien untuk data besar."
+            },
+            {
+                id: 19,
+                kisiNo: 18,
+                topic: "Algoritma dan Efisiensi",
+                level: "L2",
+                question: "Dalam sebuah program sederhana untuk menentukan status nilai siswa dengan aturan: <em>'Jika nilai akhir ≥ 75 maka tampilkan LULUS, selain itu tampilkan REMEDIAL'</em>, struktur kontrol algoritma yang digunakan adalah...",
+                options: [
+                    "Perulangan tak terbatas (<em>Infinite Loop</em>)",
+                    "Percabangan / Seleksi Kondisi (<em>If-Else</em>)",
+                    "Pengurutan gelembung (<em>Bubble Sort</em>)",
+                    "Deklarasi array multidimensi",
+                    "Komentar dokumentasi kode"
+                ],
+                answer: 1,
+                explanation: "Penentuan keputusan berdasarkan syarat tertentu (<code>IF nilai >= 75 THEN Lulus ELSE Remedial</code>) merupakan penerapan struktur kontrol <strong>percabangan (seleksi kondisi)</strong>."
+            },
+            {
+                id: 20,
+                kisiNo: 21,
+                topic: "Diseminasi Konten Digital",
+                level: "L1",
+                question: "Apa yang dimaksud dengan <strong>diseminasi konten digital</strong>?",
+                options: [
+                    "Proses menghapus seluruh jejak digital di internet",
+                    "Kegiatan menyebarluaskan informasi, karya, atau pesan dalam format digital secara terencana kepada target audiens melalui berbagai platform media",
+                    "Proses merakit komponen perangkat keras server",
+                    "Tindakan menyalin karya orang lain tanpa mencantumkan sumber",
+                    "Proses membatasi akses internet hanya untuk satu perangkat"
+                ],
+                answer: 1,
+                explanation: "<strong>Diseminasi konten digital</strong> adalah proses penyebarluasan konten (teks, gambar, audio, video) secara strategis melalui kanal digital agar menjangkau audiens yang tepat dan mencapai tujuan komunikasi."
+            },
+            {
+                id: 21,
+                kisiNo: 22,
+                topic: "Diseminasi Konten Digital",
+                level: "L1",
+                question: "Proses membagi dan mengelompokkan calon audiens ke dalam kelompok-kelompok yang lebih spesifik berdasarkan usia, minat, lokasi geografis, atau perilaku digital disebut...",
+                options: [
+                    "Moderasi komentar",
+                    "Segmentasi audiens",
+                    "Monetisasi saluran",
+                    "Enkripsi data",
+                    "Kompresi file"
+                ],
+                answer: 1,
+                explanation: "<strong>Segmentasi audiens</strong> adalah pengelompokan audiens berdasarkan karakteristik tertentu (demografis, geografis, psikografis, perilaku) agar konten yang dibuat lebih relevan dan tepat sasaran."
+            },
+            {
+                id: 22,
+                kisiNo: 24,
+                topic: "Diseminasi Konten Digital",
+                level: "L1",
+                question: "Dalam etika dan hukum digital, <strong>hak cipta (<em>copyright</em>)</strong> adalah...",
+                options: [
+                    "Hak eksklusif pencipta yang timbul secara otomatis berdasarkan prinsip deklaratif setelah suatu ciptaan diwujudkan dalam bentuk nyata",
+                    "Izin bebas bagi siapa saja untuk menjual ulang karya orang lain demi keuntungan pribadi",
+                    "Kewajiban membayar pajak setiap kali mengunggah foto pribadi di media sosial",
+                    "Larangan membuat karya tulis atau video edukasi di sekolah",
+                    "Hak pengguna internet untuk meretas akun publik figur"
+                ],
+                answer: 0,
+                explanation: "<strong>Hak cipta</strong> melindungi hak moral dan hak ekonomi pencipta atas karya orisinalnya di bidang ilmu pengetahuan, seni, dan sastra sejak karya tersebut diwujudkan."
+            },
+            {
+                id: 23,
+                kisiNo: 31,
+                topic: "Diseminasi Konten Digital",
+                level: "L3",
+                question: "Perhatikan data performa video tutorial dari dua platform berikut:<br>• <strong>Platform X:</strong> Tayangan (<em>views</em>) 15.000 dalam 24 jam, namun rata-rata durasi tonton (<em>watch time</em>) hanya 12 detik.<br>• <strong>Platform Y:</strong> Tayangan 2.500 dalam seminggu, namun rata-rata <em>watch time</em> mencapai 8 menit 30 detik dengan banyak diskusi di komentar.<br>Kesimpulan karakteristik kedua platform tersebut adalah...",
+                options: [
+                    "Platform X cocok untuk konten panjang mendalam, sedangkan Platform Y cocok untuk video kilat 5 detik",
+                    "Platform X merupakan platform video pendek berbasis penemuan cepat (jangkauan luas namun perhatian singkat), sedangkan Platform Y cocok untuk konten edukasi mendalam dengan keterlibatan tinggi",
+                    "Platform Y mengalami kegagalan sistem karena tayangannya lebih sedikit",
+                    "Kedua platform memiliki perilaku pengguna yang identik",
+                    "Platform X harus segera dihapus karena durasi tontonnya rendah"
+                ],
+                answer: 1,
+                explanation: "Data tersebut menunjukkan karakteristik khas: <strong>Platform X</strong> (seperti TikTok/Reels/Shorts) unggul dalam jangkauan cepat (<em>reach</em>), sementara <strong>Platform Y</strong> (seperti YouTube video reguler) unggul dalam retensi/durasi tonton mendalam (<em>deep engagement</em>)."
+            },
+            {
+                id: 24,
+                kisiNo: 36,
+                topic: "Diseminasi Konten Digital",
+                level: "L2",
+                question: "<strong>Studi Kasus:</strong> Rina adalah siswi kompetensi keahlian Tata Boga yang ingin mendiseminasikan portofolio proses pembuatan kue tradisional (mulai dari resep tertulis, foto estetis hasil akhir, hingga video tutorial langkah demi langkah) agar mudah dicari oleh calon klien maupun perekrut kerja. Kombinasi platform diseminasi yang paling tepat adalah...",
+                options: [
+                    "Hanya mengirim pesan suara melalui aplikasi walkie-talkie",
+                    "Website/Blog portofolio untuk resep & artikel terstruktur, dipadukan dengan YouTube (video tutorial) dan Instagram (foto visual)",
+                    "Forum diskusi pemrograman khusus bahasa C++",
+                    "Aplikasi pengolah angka tanpa akses publik",
+                    "Pesan SMS massal ke nomor acak"
+                ],
+                answer: 1,
+                explanation: "<strong>Website/Blog</strong> sangat ideal untuk menyimpan portofolio dan resep jangka panjang yang mudah dicari di Google, sementara <strong>YouTube & Instagram</strong> mendukung kekuatan visual dan demonstrasi proses memasak."
+            },
+            {
+                id: 25,
+                kisiNo: 34,
+                topic: "Diseminasi Konten Digital",
+                level: "L3",
+                question: "Panitia PPDB SMK membuat video promosi yang berhasil meraih 50.000 <em>views</em>, tetapi jumlah klik pada tautan pendaftaran (konversi) sangat rendah (kurang dari 0,5%). Analisis penyebab yang paling logis dari fenomena tersebut adalah...",
+                options: [
+                    "Kamera yang digunakan memiliki resolusi terlalu tinggi",
+                    "Konten menarik secara hiburan sehingga banyak ditonton, tetapi tidak memiliki ajakan bertindak (<em>Call to Action / CTA</em>) yang jelas atau target audiensnya di luar wilayah/usia calon siswa SMK",
+                    "Kuota internet penonton habis secara bersamaan",
+                    "Tautan pendaftaran terlalu mudah ditemukan oleh penonton",
+                    "Jumlah 50.000 views terlalu sedikit untuk dibaca manusia"
+                ],
+                answer: 1,
+                explanation: "<em>Views</em> tinggi dengan konversi rendah biasanya terjadi karena ketidaksesuaian target audiens (banyak penonton di luar segmen calon siswa/orang tua) atau lemahnya <strong>Call to Action (CTA)</strong> yang mengarahkan penonton untuk mendaftar."
+            }
+        ];
+
+        // ============================================================================
+        // BANK SOAL URAIAN (5 SOAL LENGKAP SESUAI KISI-KISI + BACAAN BLOG SMK)
+        // ============================================================================
+        const uraianQuestions = [
+            {
+                id: 1,
+                topic: "Algoritma dan Efisiensi",
+                level: "L2",
+                question: "Jelaskan mengapa <strong>efisiensi waktu (<em>time complexity</em>)</strong> dan <strong>efisiensi ruang (<em>space complexity</em>)</strong> sangat penting diperhatikan dalam merancang sebuah algoritma! Berikan pula <strong>satu contoh konkret algoritma yang tidak efisien</strong> beserta masalah yang ditimbulkannya pada sistem komputer.",
+                rubric: `
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <p><strong>1. Pentingnya Efisiensi Waktu & Ruang:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Efisiensi Waktu:</strong> Menjamin program dapat menyelesaikan pemrosesan data dengan cepat, terutama ketika volume data membesar (skalabilitas), sehingga pengguna tidak mengalami waktu tunggu yang lama.</li>
+                            <li><strong>Efisiensi Ruang:</strong> Memastikan penggunaan memori (RAM/penyimpanan) tetap hemat dan terkendali agar perangkat tidak kehabisan memori (<em>Out of Memory</em>) dan tetap stabil menjalankan tugas lain.</li>
+                        </ul>
+                        <p class="mt-2"><strong>2. Contoh Algoritma Tidak Efisien & Dampaknya:</strong></p>
+                        <p>Contoh: Menggunakan <strong>Linear Search</strong> (memeriksa satu per satu dari data pertama) atau <strong>Bubble Sort</strong> $O(n^2)$ pada database kependudukan berisi jutaan data yang sering diakses, atau membuat perulangan bersarang (<em>nested loop</em>) yang menyimpan seluruh salinan data besar ke dalam variabel array baru secara berulang.<br>
+                        <strong>Dampak:</strong> CPU bekerja 100% terus-menerus, aplikasi menjadi <em>hang / lag</em> (<em>timeout</em>), konsumsi RAM membengkak hingga menyebabkan sistem <em>crash</em>.</p>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L3",
+                question: "Sebuah aplikasi <em>e-commerce</em> lokal mengalami kelambatan akses yang parah setiap kali diadakan promo tanggal kembar. Dalam kerangka pemecahan masalah kompleks, analisislah <strong>mengapa tim pengembang tidak boleh berhenti pada gejala saja</strong>, serta jelaskan <strong>perbedaan mendasar antara akibat memperbaiki gejala dengan memperbaiki akar masalah</strong>!",
+                rubric: `
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <p><strong>1. Alasan Tidak Boleh Berhenti pada Gejala:</strong></p>
+                        <p>Kelambatan akses (<em>loading</em> lama) hanyalah <strong>gejala luar</strong> yang terlihat oleh pengguna. Jika tim hanya berhenti pada gejala tanpa menyelidiki penyebab teknisnya (seperti kueri database lambat, kebocoran memori, atau kapasitas bandwidth kurang), maka penyebab sebenarnya tetap ada di dalam sistem.</p>
+                        <p class="mt-2"><strong>2. Perbedaan Akibat Memperbaiki Gejala vs Akar Masalah:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Memperbaiki Gejala:</strong> Contohnya hanya me-<em>restart</em> server setiap kali lambat. Dampaknya bersifat <strong>sementara (jangka pendek)</strong>, boros tenaga/biaya operasional, dan masalah kelambatan pasti akan terulang kembali pada promo berikutnya.</li>
+                            <li><strong>Memperbaiki Akar Masalah:</strong> Contohnya mengoptimalkan indeks database, menerapkan <em>caching</em>, dan melakukan <em>load balancing</em>. Dampaknya bersifat <strong>permanen (jangka panjang)</strong>, sistem menjadi tangguh menghadapi lonjakan trafik, dan kepercayaan pelanggan terjaga.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                topic: "Pemecahan Masalah Kompleks",
+                level: "L3",
+                question: "Anda dan kelompok Anda diberikan proyek tugas akhir pembuatan <strong>'Sistem Informasi Inventaris Bengkel Praktik SMK'</strong> dengan tenggat waktu (<em>deadline</em>) <strong>4 minggu</strong>. Susunlah rencana penyelesaian proyek tersebut secara sistematis menggunakan <strong>enam langkah pemecahan masalah kompleks</strong>!",
+                rubric: `
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <p><strong>Rencana Proyek 4 Minggu dengan 6 Langkah Pemecahan Masalah:</strong></p>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li><strong>Identifikasi Masalah (Minggu 1 - Hari 1-2):</strong> Mewawancarai kepala bengkel & toolman untuk mendata masalah pencatatan alat manual (alat sering hilang/sulit dilacak).</li>
+                            <li><strong>Analisis dan Pemilahan (Minggu 1 - Hari 3-5):</strong> Memilah kebutuhan fitur utama menggunakan Matriks Eisenhower (fitur peminjaman & pengembalian sebagai prioritas utama dibanding fitur laporan grafik).</li>
+                            <li><strong>Penyusunan Solusi Alternatif (Minggu 1 - Hari 6-7):</strong> Melakukan <em>brainstorming</em> opsi teknologi (misal: aplikasi berbasis web dengan QR Code vs aplikasi desktop spreadsheet).</li>
+                            <li><strong>Evaluasi dan Pemilihan Solusi (Minggu 2 - Hari 1-2):</strong> Menilai alternatif berdasarkan waktu 4 minggu, kemampuan tim, dan kemudahan akses HP/PC bengkel, lalu memilih Web Inventaris berbasis QR Code.</li>
+                            <li><strong>Implementasi Solusi (Minggu 2 Hari 3 – Minggu 3):</strong> Membuat desain antarmuka, pengkodean database & fitur utama, pelabelan QR Code alat bengkel, serta uji coba bersama pengguna.</li>
+                            <li><strong>Refleksi dan Perbaikan (Minggu 4):</strong> Mengumpulkan umpan balik dari toolman & siswa setelah uji coba, memperbaiki <em>bug</em> yang ditemukan, dan menyusun dokumentasi akhir.</li>
+                        </ol>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                topic: "Diseminasi Konten Digital",
+                level: "L3",
+                hasPassage: true,
+                passageTitle: "Bacaan Studi Kasus untuk Soal Uraian Nomor 4 dan 5",
+                passageContent: "Tim Jurnalistik dan IT SMK Negeri Tengaran mengelola <strong>Blog Resmi Sekolah</strong> yang rutin memuat berita kegiatan sekolah, artikel tips kejuruan, dan informasi prestasi siswa. Berdasarkan laporan analitik selama tiga bulan terakhir, diperoleh data sebagai berikut: jumlah tayangan halaman (<em>page views</em>) sangat tinggi mencapai <strong>28.000 tayangan</strong> (mayoritas berasal dari tautan yang dibagikan di grup WhatsApp siswa/wali murid). Namun, rata-rata waktu baca hanya <strong>18 detik</strong>, tingkat pentalan (<em>bounce rate</em>) mencapai <strong>86%</strong> (pengunjung langsung menutup halaman tanpa membuka artikel lain), serta <strong>jumlah komentar hampir nol</strong>.",
+                question: "Berdasarkan bacaan dan data analitik blog resmi SMK di atas, lakukan <strong>refleksi kritis mengenai efektivitas diseminasi konten blog sekolah</strong> tersebut! Mengapa angka <em>views</em> yang tinggi belum tentu menandakan keberhasilan konten?",
+                rubric: `
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <p><strong>Refleksi Efektivitas Blog Resmi SMK:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Efektivitas Rendah (Hanya Unggul di Jangkauan Awal):</strong> Meskipun <em>page views</em> tinggi (28.000), blog tersebut belum efektif dalam membangun keterlibatan (<em>engagement</em>) dan retensi pembaca.</li>
+                            <li><strong>Mengapa Views Tinggi Belum Berarti Berhasil:</strong> Tingginya <em>views</em> kemungkinan besar dipicu oleh rasa penasaran sesaat dari tautan WhatsApp (atau judul <em>clickbait</em>). Namun, waktu baca 18 detik dan <em>bounce rate</em> 86% membuktikan bahwa pengunjung tidak benar-benar membaca isi artikel sampai selesai dan langsung meninggalkan situs.</li>
+                            <li><strong>Akar Masalah Konten/Teknis:</strong> Penyajian artikel mungkin terlalu kaku/monoton (teks panjang tanpa visual menarik), waktu muat (<em>loading</em>) halaman berat di ponsel, navigasi antarartikel tidak tersedia, atau tidak ada pemicu interaksi di akhir tulisan.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                topic: "Diseminasi Konten Digital",
+                level: "L3",
+                question: "Berdasarkan hasil refleksi pada soal nomor 4, usulkan minimal <strong>empat strategi perbaikan konten dan teknis yang konkret</strong> agar pengelola blog SMK dapat <strong>meningkatkan interaksi audiens</strong> sekaligus <strong>menurunkan angka <em>bounce rate</em></strong>!",
+                rubric: `
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <p><strong>Usulan Strategi Perbaikan Blog Sekolah:</strong></p>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li><strong>Perbaikan Struktur & Visual Konten:</strong> Memecah paragraf panjang menjadi poin-poin ringkas, menambahkan subjudul yang jelas, serta menyisipkan infografis, foto kegiatan berkualitas, atau video singkat agar pembaca betah berlama-lama.</li>
+                            <li><strong>Menambahkan Fitur 'Artikel Terkait' (<em>Related Posts</em>) & Tautan Internal:</strong> Menyediakan rekomendasi bacaan relevan di tengah dan akhir artikel agar pengunjung tertarik mengeklik halaman lain (menurunkan <em>bounce rate</em>).</li>
+                            <li><strong>Menyertakan Ajakan Berdiskusi (<em>Call to Action</em> / CTA):</strong> Menutup artikel dengan pertanyaan pemantik diskusi yang relevan dengan siswa/wali murid serta mempermudah sistem kolom komentar.</li>
+                            <li><strong>Optimasi Kecepatan & Tampilan Mobile (<em>Mobile-Friendly</em>):</strong> Mengompres ukuran gambar agar blog ringan dan cepat dibuka melalui smartphone (mengingat trafik utama berasal dari WhatsApp).</li>
+                            <li><strong>Penyesuaian Topik dengan Segmentasi Audiens:</strong> Memperbanyak konten yang dibutuhkan siswa SMK (seperti tips magang/PKL, info lowongan BKK, dan karya proyek siswa) dibanding berita seremonial semata.</li>
+                        </ol>
+                    </div>
+                `
+            }
+        ];
+
+        // ============================================================================
+        // STATE APLIKASI
+        // ============================================================================
+        let currentTab = 'pg';
+        let currentFilter = 'all';
+        let filteredIndices = pgQuestions.map((_, i) => i);
+        let currentFilteredPos = 0;
+
+        // State Jawaban & Status Evaluasi
+        let userAnswers = new Array(pgQuestions.length).fill(null);
+        let checkedQuestions = new Array(pgQuestions.length).fill(false);
+        let isSubmittedAll = false;
+
+        // State Uraian
+        let uraianAnswers = new Array(uraianQuestions.length).fill('');
+        let uraianRubricVisible = new Array(uraianQuestions.length).fill(false);
+
+        // State Timer (90 menit = 5400 detik)
+        let timeLeft = 90 * 60;
+        let timerRunning = true;
+        let timerInterval = null;
+
+        // ============================================================================
+        // INISIALISASI APLIKASI
+        // ============================================================================
+        window.onload = function() {
+            startTimer();
+            applyFilter('all');
+            renderUraianList();
+        };
+
+        // ============================================================================
+        // LOGIKA TIMER
+        // ============================================================================
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timerRunning && timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    if (!isSubmittedAll) {
+                        submitAllPG(true);
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const el = document.getElementById('timer-display');
+            el.textContent = display;
+
+            if (timeLeft <= 300) {
+                el.classList.remove('text-white');
+                el.classList.add('text-rose-300', 'animate-pulse');
+            }
+        }
+
+        function toggleTimer() {
+            timerRunning = !timerRunning;
+            const icon = document.getElementById('timer-icon');
+            if (timerRunning) {
+                icon.className = 'fa-solid fa-pause';
+            } else {
+                icon.className = 'fa-solid fa-play';
+            }
+        }
+
+        // ============================================================================
+        // NAVIGASI TAB & FILTER MATERI
+        // ============================================================================
+        function switchTab(tab) {
+            currentTab = tab;
+            const secPg = document.getElementById('section-pg');
+            const secUraian = document.getElementById('section-uraian');
+            const tabPg = document.getElementById('tab-pg');
+            const tabUraian = document.getElementById('tab-uraian');
+
+            if (tab === 'pg') {
+                secPg.classList.remove('hidden');
+                secUraian.classList.add('hidden');
+                tabPg.className = "flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-primary-700 shadow-sm";
+                tabUraian.className = "flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+            } else {
+                secPg.classList.add('hidden');
+                secUraian.classList.remove('hidden');
+                tabUraian.className = "flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-primary-700 shadow-sm";
+                tabPg.className = "flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+                renderUraianList();
+            }
+        }
+
+        function setFilter(topic) {
+            currentFilter = topic;
+            // Update tampilan tombol filter
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === topic) {
+                    btn.className = "filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-primary-600 text-white shadow-sm";
+                } else {
+                    btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+            });
+
+            applyFilter(topic);
+            if (currentTab === 'uraian') {
+                renderUraianList();
+            }
+        }
+
+        function applyFilter(topic) {
+            if (topic === 'all') {
+                filteredIndices = pgQuestions.map((_, i) => i);
+                document.getElementById('filter-indicator-badge').textContent = `Semua (${filteredIndices.length})`;
+            } else {
+                filteredIndices = pgQuestions
+                    .map((q, i) => ({ q, i }))
+                    .filter(item => item.q.topic === topic)
+                    .map(item => item.i);
+                document.getElementById('filter-indicator-badge').textContent = `Filter (${filteredIndices.length})`;
+            }
+            currentFilteredPos = 0;
+            renderCurrentPG();
+            renderNavGrid();
+        }
+
+        // ============================================================================
+        // RENDER SOAL PILIHAN GANDA & NAVIGASI
+        // ============================================================================
+        function getTopicBadgeStyle(topic) {
+            if (topic === "Pemecahan Masalah Kompleks") {
+                return "bg-indigo-50 text-indigo-700 border-indigo-200";
+            } else if (topic === "Algoritma dan Efisiensi") {
+                return "bg-emerald-50 text-emerald-700 border-emerald-200";
+            } else {
+                return "bg-amber-50 text-amber-700 border-amber-200";
+            }
+        }
+
+        function getLevelBadgeStyle(level) {
+            if (level === "L1") return "bg-slate-100 text-slate-700";
+            if (level === "L2") return "bg-sky-100 text-sky-700";
+            return "bg-purple-100 text-purple-700";
+        }
+
+        function renderCurrentPG() {
+            const container = document.getElementById('pg-question-container');
+            const actualIndex = filteredIndices[currentFilteredPos];
+            const q = pgQuestions[actualIndex];
+            const selectedOpt = userAnswers[actualIndex];
+            const isChecked = checkedQuestions[actualIndex] || isSubmittedAll;
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            let optionsHtml = q.options.map((optText, optIdx) => {
+                let cardStyle = "border-slate-200 hover:border-primary-400 hover:bg-primary-50/40 cursor-pointer";
+                let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+                let statusIcon = "";
+
+                if (isChecked) {
+                    cardStyle = "border-slate-200 opacity-75 cursor-default disabled";
+                    if (optIdx === q.answer) {
+                        cardStyle = "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500 cursor-default disabled";
+                        badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+                        statusIcon = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg ml-auto shrink-0"></i>`;
+                    } else if (selectedOpt === optIdx && optIdx !== q.answer) {
+                        cardStyle = "border-rose-500 bg-rose-50/80 ring-1 ring-rose-500 cursor-default disabled";
+                        badgeStyle = "bg-rose-600 text-white border-rose-600";
+                        statusIcon = `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg ml-auto shrink-0"></i>`;
+                    }
+                } else if (selectedOpt === optIdx) {
+                    cardStyle = "border-primary-600 bg-primary-50/70 ring-1 ring-primary-600 cursor-pointer";
+                    badgeStyle = "bg-primary-600 text-white border-primary-600";
+                }
+
+                const clickAttr = isChecked ? '' : `onclick="selectOption(${actualIndex}, ${optIdx})"`;
+
+                return `
+                    <div ${clickAttr} class="option-card flex items-start sm:items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border ${cardStyle}">
+                        <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 transition ${badgeStyle}">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="text-sm sm:text-[15px] text-slate-800 leading-relaxed pt-1 sm:pt-0">
+                            ${optText}
+                        </span>
+                        ${statusIcon}
+                    </div>
+                `;
+            }).join('');
+
+            // Kotak Pembahasan jika sudah dicek
+            let explanationHtml = '';
+            if (isChecked) {
+                const isUserCorrect = selectedOpt === q.answer;
+                const bannerColor = selectedOpt === null 
+                    ? "bg-amber-50 border-amber-200 text-amber-900" 
+                    : (isUserCorrect ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900");
+                const titleStatus = selectedOpt === null 
+                    ? "Belum Dijawab · Kunci Jawaban: " + letters[q.answer]
+                    : (isUserCorrect ? "Jawaban Anda Benar! (" + letters[q.answer] + ")" : "Jawaban Kurang Tepat · Kunci: " + letters[q.answer]);
+
+                explanationHtml = `
+                    <div class="mt-6 p-4 sm:p-5 rounded-xl border ${bannerColor} space-y-2">
+                        <div class="font-bold text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>${titleStatus}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed opacity-95">
+                            ${q.explanation}
+                        </p>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <!-- Header Soal -->
+                <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="bg-primary-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow-sm">
+                            Soal No. ${q.id}
+                        </span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${getTopicBadgeStyle(q.topic)}">
+                            ${q.topic}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${getLevelBadgeStyle(q.level)}" title="Level Kognitif Kisi-Kisi">
+                            Level ${q.level}
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">
+                            (Kisi No. ${q.kisiNo})
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Isi Pertanyaan & Opsi -->
+                <div class="p-5 sm:p-6">
+                    <div class="text-slate-800 text-base sm:text-[16px] font-medium leading-relaxed mb-6">
+                        ${q.question}
+                    </div>
+
+                    <div class="space-y-3">
+                        ${optionsHtml}
+                    </div>
+
+                    ${explanationHtml}
+                </div>
+            `;
+
+            // Update status tombol navigasi bawah
+            document.getElementById('btn-prev-pg').disabled = currentFilteredPos === 0;
+            document.getElementById('btn-next-pg').disabled = currentFilteredPos === filteredIndices.length - 1;
+            
+            const btnCheck = document.getElementById('btn-check-single');
+            if (isChecked) {
+                btnCheck.disabled = true;
+                btnCheck.classList.add('opacity-50', 'cursor-not-allowed');
+                btnCheck.innerHTML = `<i class="fa-solid fa-check-double"></i><span>Sudah Diperiksa</span>`;
+            } else {
+                btnCheck.disabled = false;
+                btnCheck.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnCheck.innerHTML = `<i class="fa-solid fa-magnifying-glass-check"></i><span>Periksa Jawaban Ini</span>`;
+            }
+
+            updateProgressAndScore();
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = filteredIndices.map((actualIdx, pos) => {
+                const q = pgQuestions[actualIdx];
+                const isActive = pos === currentFilteredPos;
+                const isAnswered = userAnswers[actualIdx] !== null;
+                const isChecked = checkedQuestions[actualIdx] || isSubmittedAll;
+
+                let btnClass = "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+
+                if (isChecked) {
+                    if (userAnswers[actualIdx] === q.answer) {
+                        btnClass = "bg-emerald-500 text-white border-emerald-600 font-bold";
+                    } else if (isAnswered) {
+                        btnClass = "bg-rose-500 text-white border-rose-600 font-bold";
+                    } else {
+                        btnClass = "bg-amber-400 text-slate-900 border-amber-500 font-bold";
+                    }
+                } else if (isAnswered) {
+                    btnClass = "bg-blue-100 text-blue-800 border-blue-400 font-bold";
+                }
+
+                if (isActive) {
+                    btnClass += " ring-2 ring-offset-1 ring-primary-600";
+                }
+
+                return `
+                    <button onclick="jumpToFilteredPos(${pos})" class="h-10 rounded-xl border text-xs font-semibold transition flex items-center justify-center ${btnClass}">
+                        ${q.id}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectOption(actualIndex, optIdx) {
+            if (checkedQuestions[actualIndex] || isSubmittedAll) return;
+            userAnswers[actualIndex] = optIdx;
+            renderCurrentPG();
+            renderNavGrid();
+        }
+
+        function jumpToFilteredPos(pos) {
+            currentFilteredPos = pos;
+            renderCurrentPG();
+            renderNavGrid();
+        }
+
+        function prevQuestion() {
+            if (currentFilteredPos > 0) {
+                currentFilteredPos--;
+                renderCurrentPG();
+                renderNavGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentFilteredPos < filteredIndices.length - 1) {
+                currentFilteredPos++;
+                renderCurrentPG();
+                renderNavGrid();
+            }
+        }
+
+        function checkSingleQuestion() {
+            const actualIndex = filteredIndices[currentFilteredPos];
+            if (userAnswers[actualIndex] === null) {
+                showModal(
+                    "Pilih Jawaban Terlebih Dahulu",
+                    "Silakan pilih salah satu opsi jawaban (A, B, C, D, atau E) sebelum menekan tombol periksa jawaban.",
+                    "info",
+                    false
+                );
+                return;
+            }
+            checkedQuestions[actualIndex] = true;
+            renderCurrentPG();
+            renderNavGrid();
+        }
+
+        function updateProgressAndScore() {
+            const total = pgQuestions.length;
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('pg-progress-text').textContent = `${answeredCount} dari ${total} soal terjawab (${percent}%)`;
+            document.getElementById('pg-progress-bar').style.width = `${percent}%`;
+
+            // Hitung skor dari soal yang sudah diperiksa atau jika sudah submit all
+            let correctCount = 0;
+            pgQuestions.forEach((q, idx) => {
+                if ((checkedQuestions[idx] || isSubmittedAll) && userAnswers[idx] === q.answer) {
+                    correctCount++;
+                }
+            });
+            const score = Math.round((correctCount / total) * 100);
+            document.getElementById('header-score').textContent = `${score} / 100`;
+        }
+
+        function submitAllPG(forceTimeUp = false) {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const total = pgQuestions.length;
+
+            const executeSubmit = () => {
+                isSubmittedAll = true;
+                checkedQuestions = checkedQuestions.map(() => true);
+                timerRunning = false;
+                document.getElementById('timer-icon').className = 'fa-solid fa-play';
+
+                let correct = 0;
+                let wrong = 0;
+                let empty = 0;
+
+                pgQuestions.forEach((q, i) => {
+                    if (userAnswers[i] === null) empty++;
+                    else if (userAnswers[i] === q.answer) correct++;
+                    else wrong++;
+                });
+
+                const finalScore = Math.round((correct / total) * 100);
+
+                document.getElementById('final-score-big').textContent = finalScore;
+                document.getElementById('stat-correct').textContent = correct;
+                document.getElementById('stat-wrong').textContent = wrong;
+                document.getElementById('stat-empty').textContent = empty;
+
+                const banner = document.getElementById('pg-result-banner');
+                banner.classList.remove('hidden');
+
+                const btnSubmit = document.getElementById('btn-submit-all');
+                btnSubmit.disabled = true;
+                btnSubmit.classList.add('opacity-50', 'cursor-not-allowed');
+                btnSubmit.innerHTML = `<i class="fa-solid fa-check-circle"></i><span>Sudah Dikumpulkan</span>`;
+
+                renderCurrentPG();
+                renderNavGrid();
+                banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+
+            if (forceTimeUp) {
+                executeSubmit();
+                return;
+            }
+
+            const msg = answeredCount < total
+                ? `Anda baru menjawab <strong>${answeredCount} dari ${total} soal</strong>. Apakah Anda yakin ingin mengumpulkan semua jawaban dan melihat nilai akhir sekarang?`
+                : `Semua ${total} soal telah terjawab! Apakah Anda yakin ingin mengumpulkan dan mengunci semua jawaban untuk dinilai?`;
+
+            showModal("Kumpulkan Latihan Pilihan Ganda?", msg, "confirm", true, executeSubmit);
+        }
+
+        function confirmResetExam() {
+            showModal(
+                "Ulangi Latihan dari Awal?",
+                "Seluruh jawaban pilihan ganda dan status pemeriksaan akan direset menjadi kosong. Apakah Anda ingin melanjutkan?",
+                "warning",
+                true,
+                () => {
+                    userAnswers = new Array(pgQuestions.length).fill(null);
+                    checkedQuestions = new Array(pgQuestions.length).fill(false);
+                    isSubmittedAll = false;
+                    timeLeft = 90 * 60;
+                    timerRunning = true;
+                    document.getElementById('timer-icon').className = 'fa-solid fa-pause';
+                    document.getElementById('timer-display').classList.remove('text-rose-300', 'animate-pulse');
+                    document.getElementById('timer-display').classList.add('text-white');
+                    updateTimerDisplay();
+
+                    document.getElementById('pg-result-banner').classList.add('hidden');
+                    const btnSubmit = document.getElementById('btn-submit-all');
+                    btnSubmit.disabled = false;
+                    btnSubmit.classList.remove('opacity-50', 'cursor-not-allowed');
+                    btnSubmit.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Kumpulkan & Nilai Semua</span>`;
+
+                    currentFilteredPos = 0;
+                    renderCurrentPG();
+                    renderNavGrid();
+                }
+            );
+        }
+
+        // ============================================================================
+        // RENDER SOAL URAIAN (5 SOAL LENGKAP + RUBRIK MANDIRI)
+        // ============================================================================
+        function renderUraianList() {
+            const container = document.getElementById('uraian-list-container');
+            const filteredUraian = currentFilter === 'all'
+                ? uraianQuestions
+                : uraianQuestions.filter(u => u.topic === currentFilter);
+
+            container.innerHTML = filteredUraian.map((u) => {
+                const actualIdx = u.id - 1;
+                const isVisible = uraianRubricVisible[actualIdx];
+
+                const passageBlock = u.hasPassage ? `
+                    <div class="mb-5 p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-200/80">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-xs uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>${u.passageTitle}</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            ${u.passageContent}
+                        </p>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="bg-slate-800 text-white font-bold text-xs px-3 py-1 rounded-lg">
+                                    Uraian No. ${u.id}
+                                </span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${getTopicBadgeStyle(u.topic)}">
+                                    ${u.topic}
+                                </span>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${getLevelBadgeStyle(u.level)}">
+                                Level ${u.level}
+                            </span>
+                        </div>
+
+                        <div class="p-5 sm:p-6">
+                            ${passageBlock}
+
+                            <div class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed mb-4">
+                                ${u.question}
+                            </div>
+
+                            <!-- Kolom Jawaban Siswa -->
+                            <div class="mb-4">
+                                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                                    Lembar Jawaban Siswa:
+                                </label>
+                                <textarea 
+                                    rows="4" 
+                                    oninput="saveUraianText(${actualIdx}, this.value)"
+                                    placeholder="Ketikkan analisis dan jawaban lengkap Anda di sini sebelum membuka kunci jawaban..."
+                                    class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                                >${uraianAnswers[actualIdx]}</textarea>
+                            </div>
+
+                            <!-- Tombol Buka/Tutup Kunci Jawaban & Rubrik -->
+                            <div class="flex items-center justify-between">
+                                <button onclick="toggleSingleRubric(${actualIdx})" class="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center gap-2 ${isVisible ? 'bg-slate-200 text-slate-800 hover:bg-slate-300' : 'bg-primary-600 text-white hover:bg-primary-700 shadow-sm'}">
+                                    <i class="fa-solid ${isVisible ? 'fa-eye-slash' : 'fa-key'}"></i>
+                                    <span>${isVisible ? 'Sembunyikan Kunci Jawaban & Rubrik' : 'Lihat Kunci Jawaban & Rubrik Pembahasan'}</span>
+                                </button>
+                            </div>
+
+                            <!-- Konten Rubrik Pembahasan -->
+                            <div class="${isVisible ? 'block' : 'hidden'} mt-5 p-4 sm:p-5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                                <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-2.5 pb-2 border-b border-emerald-200/70">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                    <span>Kunci Jawaban & Rubrik Penilaian Mandiri</span>
+                                </div>
+                                ${u.rubric}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveUraianText(idx, val) {
+            uraianAnswers[idx] = val;
+        }
+
+        function toggleSingleRubric(idx) {
+            uraianRubricVisible[idx] = !uraianRubricVisible[idx];
+            renderUraianList();
+        }
+
+        function toggleAllUraianRubrics() {
+            const anyHidden = uraianRubricVisible.some(v => !v);
+            uraianRubricVisible = uraianRubricVisible.map(() => anyHidden);
+            const btn = document.getElementById('btn-toggle-all-rubric');
+            btn.innerHTML = anyHidden
+                ? `<i class="fa-solid fa-eye-slash"></i><span>Tutup Semua Kunci Jawaban</span>`
+                : `<i class="fa-solid fa-eye"></i><span>Buka Semua Kunci Jawaban</span>`;
+            renderUraianList();
+        }
+
+        // ============================================================================
+        // MODAL DIALOG KUSTOM
+        // ============================================================================
+        let modalConfirmCallback = null;
+
+        function showModal(title, message, type = "info", showCancel = false, onConfirm = null) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = message;
+
+            const iconBg = document.getElementById('modal-icon-bg');
+            const icon = document.getElementById('modal-icon');
+
+            if (type === "warning") {
+                iconBg.className = "w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0";
+                icon.className = "fa-solid fa-triangle-exclamation";
+            } else if (type === "confirm") {
+                iconBg.className = "w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg shrink-0";
+                icon.className = "fa-solid fa-circle-question";
+            } else {
+                iconBg.className = "w-10 h-10 rounded-xl bg-blue-100 text-primary-600 flex items-center justify-center text-lg shrink-0";
+                icon.className = "fa-solid fa-circle-info";
+            }
+
+            const cancelBtn = document.getElementById('modal-cancel-btn');
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+
+            if (showCancel) {
+                cancelBtn.classList.remove('hidden');
+                confirmBtn.textContent = "Ya, Lanjutkan";
+            } else {
+                cancelBtn.classList.add('hidden');
+                confirmBtn.textContent = "Mengerti";
+            }
+
+            modalConfirmCallback = onConfirm;
+            confirmBtn.onclick = () => {
+                closeModal();
+                if (modalConfirmCallback) modalConfirmCallback();
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
+```
